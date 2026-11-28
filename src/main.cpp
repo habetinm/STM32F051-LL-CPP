@@ -56,9 +56,9 @@ int main(void) {
 
     uart.WriteLine("Start");
 
-    Scheduler::GetInstance().RegisterTask<UserButton, &UserButton::Loop>(&button, 255);
-    Scheduler::GetInstance().RegisterTask<Timers, &Timers::Loop>(&Timers::GetInstance(), 0);
-    Scheduler::GetInstance().RegisterTask<DelayPool, &DelayPool::Loop>(&DelayPool::GetInstance(), 0);
+    Scheduler::GetInstance().RegisterTask(&button, &UserButton::Loop, 254);
+    Scheduler::GetInstance().RegisterTask(&Timers::GetInstance(), &Timers::Loop, 0);
+    Scheduler::GetInstance().RegisterTask(&DelayPool::GetInstance(), &DelayPool::Loop, 0);
 
     while (1) {
         Scheduler::GetInstance().Schedule();
