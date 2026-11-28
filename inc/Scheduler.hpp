@@ -13,6 +13,7 @@ private:
         Task task;
         void* context;
         uint8_t priority;
+        uint8_t pri_cnt;
         uint8_t used;
     };
 
@@ -20,8 +21,7 @@ public:
     static Scheduler& GetInstance();
     void Schedule();
 
-    template<typename T, void (T::*Method)()>
-    static void Callback(void* context)
+    template<typename T, void (T::*Method)()> static void Callback(void* context)
     {
         T* object = static_cast<T*>(context);
         (object->*Method)();
@@ -36,6 +36,7 @@ public:
                 task_array[i].context = object;
                 task_array[i].task = &Callback<T, Method>;
                 task_array[i].priority = pri;
+                task_array[i].pri_cnt = pri;
                 task_array[i].used = 1;
                 return;
             }

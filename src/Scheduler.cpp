@@ -16,7 +16,10 @@ void Scheduler::Schedule() {
         if (task_array[i].used) {
             if (task_array[i].context) {
                 if (task_array[i].task) {
-                    task_array[i].task(task_array[i].context);
+                    if (!task_array[i].pri_cnt--) {
+                        task_array[i].task(task_array[i].context);
+                        task_array[i].pri_cnt = task_array[i].priority;
+                    }
                 }
             }
         }
