@@ -6,6 +6,7 @@
 #include "Delay.hpp"
 #include "Scheduler.hpp"
 
+#include "stm32f0xx_ll_gpio.h"
 
 int main(void) {
     Timer* timer = 0;
@@ -60,11 +61,7 @@ int main(void) {
     Scheduler::GetInstance().RegisterTask<DelayPool, &DelayPool::Loop>(&DelayPool::GetInstance(), 1);
 
     while (1) {
-        //Scheduler::GetInstance().Schedule();
-
-        Timers::GetInstance().Loop();
-        button.Loop();
-        DelayPool::GetInstance().Loop();
+        Scheduler::GetInstance().Schedule();
 
         if (delay->Delay_ms(500)) {
             led4.Toggle();

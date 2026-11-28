@@ -2,6 +2,8 @@
 #include <string.h>
 #include "Scheduler.hpp"
 
+#include "stm32f0xx_ll_gpio.h"
+
 
 Scheduler* Scheduler::instance = nullptr;
 
@@ -11,8 +13,12 @@ Scheduler::Scheduler() {
 
 void Scheduler::Schedule() {
     for (uint8_t i = 0; i < MAX_TASKS; i++) {
-        if (!task_array[i].used) {
-            task_array[i].task(task_array[i].context);
+        if (task_array[i].used) {
+            if (task_array[i].context) {
+                if (task_array[i].task) {
+                    task_array[i].task(task_array[i].context);
+                }
+            }
         }
     }
 }
