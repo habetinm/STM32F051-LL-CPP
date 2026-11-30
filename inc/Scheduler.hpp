@@ -20,6 +20,7 @@ private:
         TaskInvoker invoker;
         void* object;
         uint8_t priority;
+        uint8_t pri_cnt;
         bool used;
 
         alignas(std::max_align_t)
