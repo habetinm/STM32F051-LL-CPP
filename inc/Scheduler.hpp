@@ -43,8 +43,6 @@ public:
                 }
             }
         }
-
-        //task_array[0].suspended = true;
     }
 
     template<typename T>
@@ -53,6 +51,18 @@ public:
             if (task_array[i].used) {
                 if (task_array[i].object == obj) {
                     task_array[i].suspended = false;
+                    break;
+                }
+            }
+        }
+    }
+
+    template<typename T>
+    void SetPriority(T* obj, uint8_t pri) {
+        for (uint8_t i = 0; i < MAX_TASKS; i++) {
+            if (task_array[i].used) {
+                if (task_array[i].object == obj) {
+                    task_array[i].priority = pri;
                     break;
                 }
             }

@@ -73,6 +73,7 @@ int main(void) {
     Scheduler::GetInstance().RegisterTask(&test10, &Test::Loop, test10.GetOwnPriority());
 
     Scheduler::GetInstance().Suspend(&button);
+    Scheduler::GetInstance().SetPriority(&button, 1);
     Scheduler::GetInstance().Resume(&button);
 
     while (1) {
