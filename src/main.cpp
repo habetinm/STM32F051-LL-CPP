@@ -5,8 +5,8 @@
 #include "Uart.hpp"
 #include "Delay.hpp"
 #include "Scheduler.hpp"
+#include "Test.hpp"
 
-#include "stm32f0xx_ll_gpio.h"
 
 int main(void) {
     Timer* timer = 0;
@@ -19,6 +19,7 @@ int main(void) {
     Led4 led4;
     UserButton button;
     UART_1 uart(115200);
+    Test test1(0), test2(1), test3(2), test4(3), test5(4), test6(5), test7(6), test8(7), test9(8), test10(9);
 
     Scheduler::GetInstance();
     Delay* delay = DelayPool::GetInstance().Get();
@@ -59,6 +60,20 @@ int main(void) {
     Scheduler::GetInstance().RegisterTask(&button, &UserButton::Loop, 254);
     Scheduler::GetInstance().RegisterTask(&Timers::GetInstance(), &Timers::Loop, 0);
     Scheduler::GetInstance().RegisterTask(&DelayPool::GetInstance(), &DelayPool::Loop, 0);
+
+    Scheduler::GetInstance().RegisterTask(&test1, &Test::Loop, test1.GetOwnPriority());
+    Scheduler::GetInstance().RegisterTask(&test2, &Test::Loop, test2.GetOwnPriority());
+    Scheduler::GetInstance().RegisterTask(&test3, &Test::Loop, test3.GetOwnPriority());
+    Scheduler::GetInstance().RegisterTask(&test4, &Test::Loop, test4.GetOwnPriority());
+    Scheduler::GetInstance().RegisterTask(&test5, &Test::Loop, test5.GetOwnPriority());
+    Scheduler::GetInstance().RegisterTask(&test6, &Test::Loop, test6.GetOwnPriority());
+    Scheduler::GetInstance().RegisterTask(&test7, &Test::Loop, test7.GetOwnPriority());
+    Scheduler::GetInstance().RegisterTask(&test8, &Test::Loop, test8.GetOwnPriority());
+    Scheduler::GetInstance().RegisterTask(&test9, &Test::Loop, test9.GetOwnPriority());
+    Scheduler::GetInstance().RegisterTask(&test10, &Test::Loop, test10.GetOwnPriority());
+
+    Scheduler::GetInstance().Suspend(&button);
+    Scheduler::GetInstance().Resume(&button);
 
     while (1) {
         Scheduler::GetInstance().Schedule();
