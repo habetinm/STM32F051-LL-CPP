@@ -2,14 +2,15 @@
 #define BUTTON_HPP_INCLUDED
 
 #include "SysTickHandler.hpp"
+#include "Task.hpp"
 
-class Button {
+class Button : public Task {
     typedef void (*button_cb)(void*, uint8_t state);
 
 public:
     Button();
     void SetCB(void* obj, button_cb cb);
-    virtual void Loop();
+    void Loop() override {};
     uint8_t IsPressed();
 
 protected:
@@ -21,7 +22,7 @@ protected:
 class UserButton : public Button {
 public:
     UserButton();
-    void Loop() override;
+    void Loop();
 
 private:
     uint8_t last_state;

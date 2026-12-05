@@ -2,6 +2,7 @@
 #define TIMER_HPP_INCLUDED
 
 #include "SysTickHandler.hpp"
+#include "Task.hpp"
 
 #define TIMER_0     0
 #define TIMER_1     1
@@ -47,13 +48,13 @@ private:
     uint32_t time;
 };
 
-class Timers {
+class Timers : public Task {
 public:
     static Timers& GetInstance();
     //Timers(SysTickHandler* systck);
     //~Timers();
     Timer* Get();
-    void Loop();
+    void Loop() override;
 
 private:
     Timers();

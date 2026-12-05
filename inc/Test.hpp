@@ -1,12 +1,13 @@
 #pragma once
 
 #include <cstdint>
+#include "Task.hpp"
 
 
-class Test {
+class Test : public Task {
 public:
     Test(uint8_t pri);
-    void Loop();
+    void Loop() override;
     uint8_t GetOwnPriority();
 
 private:

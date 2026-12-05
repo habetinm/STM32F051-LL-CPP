@@ -2,6 +2,7 @@
 #define DELAY_HPP_INCLUDED
 
 #include "stm32f0xx.h"
+#include "Task.hpp"
 
 
 class Delay {
@@ -20,14 +21,14 @@ private:
     uint8_t used;
 };
 
-class DelayPool {
+class DelayPool : public Task {
 private:
     static constexpr uint8_t MAX_DELAYS = 10;
 
 public:
     static DelayPool& GetInstance();
     Delay* Get();
-    void Loop();
+    void Loop() override;
 
 private:
     DelayPool();
