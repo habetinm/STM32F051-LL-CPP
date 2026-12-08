@@ -63,6 +63,10 @@ public:
         }
     }
 
+    using TaskCallback = void (*)(void*);
+
+    void RegisterTask(void* context, TaskCallback callback, uint8_t priority);
+
     template<typename T> bool RegisterTask(T* object, void (T::*method)(), uint8_t priority) {
         using MethodPointer = void (T::*)();
 

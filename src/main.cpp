@@ -58,6 +58,8 @@ int main(void) {
     uart.WriteLine("Start");
 
     Scheduler::GetInstance().RegisterTask(&button, &UserButton::Loop, 254);
+RegisterTask(&button, [](void* context) { UserButton* button = static_cast<UserButton*>(context); button->Loop(); }, 254);
+
     Scheduler::GetInstance().RegisterTask(&Timers::GetInstance(), &Timers::Loop, 0);
     Scheduler::GetInstance().RegisterTask(&DelayPool::GetInstance(), &DelayPool::Loop, 0);
 
