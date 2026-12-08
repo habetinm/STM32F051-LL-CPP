@@ -57,27 +57,25 @@ int main(void) {
 
     uart.WriteLine("Start");
 
-    Scheduler::GetInstance().RegisterTask(&button, &UserButton::Loop, 254);
-RegisterTask(&button, [](void* context) { UserButton* button = static_cast<UserButton*>(context); button->Loop(); }, 254);
+    Scheduler::GetInstance().RegisterTask(&button, [](void* context) { UserButton* button = static_cast<UserButton*>(context); button->Loop(); }, 254);
+    Scheduler::GetInstance().RegisterTask(&Timers::GetInstance(), [](void* context) { Timers* timers = static_cast<Timers*>(context); timers->Loop(); }, 0);
+    Scheduler::GetInstance().RegisterTask(&DelayPool::GetInstance(), [](void* context) { DelayPool* delays = static_cast<DelayPool*>(context); delays->Loop(); }, 0);
 
-    Scheduler::GetInstance().RegisterTask(&Timers::GetInstance(), &Timers::Loop, 0);
-    Scheduler::GetInstance().RegisterTask(&DelayPool::GetInstance(), &DelayPool::Loop, 0);
+    Scheduler::GetInstance().RegisterTask(&test1, [](void* context) { Test* test = static_cast<Test*>(context); test->Loop(); }, 0);
+    Scheduler::GetInstance().RegisterTask(&test2, [](void* context) { Test* test = static_cast<Test*>(context); test->Loop(); }, 0);
+    Scheduler::GetInstance().RegisterTask(&test3, [](void* context) { Test* test = static_cast<Test*>(context); test->Loop(); }, 0);
+    Scheduler::GetInstance().RegisterTask(&test4, [](void* context) { Test* test = static_cast<Test*>(context); test->Loop(); }, 0);
+    Scheduler::GetInstance().RegisterTask(&test5, [](void* context) { Test* test = static_cast<Test*>(context); test->Loop(); }, 0);
+    Scheduler::GetInstance().RegisterTask(&test6, [](void* context) { Test* test = static_cast<Test*>(context); test->Loop(); }, 0);
+    Scheduler::GetInstance().RegisterTask(&test7, [](void* context) { Test* test = static_cast<Test*>(context); test->Loop(); }, 0);
+    Scheduler::GetInstance().RegisterTask(&test8, [](void* context) { Test* test = static_cast<Test*>(context); test->Loop(); }, 0);
+    Scheduler::GetInstance().RegisterTask(&test9, [](void* context) { Test* test = static_cast<Test*>(context); test->Loop(); }, 0);
 
-    Scheduler::GetInstance().RegisterTask(&test1, &Test::Loop, test1.GetOwnPriority());
-    Scheduler::GetInstance().RegisterTask(&test2, &Test::Loop, test2.GetOwnPriority());
-    Scheduler::GetInstance().RegisterTask(&test3, &Test::Loop, test3.GetOwnPriority());
-    Scheduler::GetInstance().RegisterTask(&test4, &Test::Loop, test4.GetOwnPriority());
-    Scheduler::GetInstance().RegisterTask(&test5, &Test::Loop, test5.GetOwnPriority());
-    Scheduler::GetInstance().RegisterTask(&test6, &Test::Loop, test6.GetOwnPriority());
-    Scheduler::GetInstance().RegisterTask(&test7, &Test::Loop, test7.GetOwnPriority());
-    Scheduler::GetInstance().RegisterTask(&test8, &Test::Loop, test8.GetOwnPriority());
-    Scheduler::GetInstance().RegisterTask(&test9, &Test::Loop, test9.GetOwnPriority());
-    Scheduler::GetInstance().RegisterTask(&test10, &Test::Loop, test10.GetOwnPriority());
-
+/*
     Scheduler::GetInstance().Suspend(&button);
     Scheduler::GetInstance().SetPriority(&button, 1);
     Scheduler::GetInstance().Resume(&button);
-
+*/
     while (1) {
         Scheduler::GetInstance().Schedule();
 
