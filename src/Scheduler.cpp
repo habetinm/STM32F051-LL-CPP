@@ -44,3 +44,36 @@ void Scheduler::RegisterTask(void* context, TaskCallback lambda, uint8_t priorit
         }
     }
 }
+
+void Scheduler::Suspend(void* obj) {
+    for (uint8_t i = 0; i < MAX_TASKS; i++) {
+        if (task_array[i].used) {
+            if (task_array[i].object == obj) {
+                task_array[i].suspended = true;
+                break;
+            }
+        }
+    }
+}
+
+void Scheduler::Resume(void* obj) {
+    for (uint8_t i = 0; i < MAX_TASKS; i++) {
+        if (task_array[i].used) {
+            if (task_array[i].object == obj) {
+                task_array[i].suspended = false;
+                break;
+            }
+        }
+    }
+}
+
+void Scheduler::SetPriority(void* obj, uint8_t pri) {
+    for (uint8_t i = 0; i < MAX_TASKS; i++) {
+        if (task_array[i].used) {
+            if (task_array[i].object == obj) {
+                task_array[i].priority = pri;
+                break;
+            }
+        }
+    }
+}
