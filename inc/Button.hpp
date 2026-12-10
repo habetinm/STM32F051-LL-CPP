@@ -2,6 +2,7 @@
 #define BUTTON_HPP_INCLUDED
 
 #include "SysTickHandler.hpp"
+#include "Scheduler.hpp"
 
 class Button {
     typedef void (*button_cb)(void*, uint8_t state);
@@ -22,6 +23,8 @@ class UserButton : public Button {
 public:
     UserButton();
     void Loop() override;
+    Scheduler::TaskCallback buttonTask;
+    //auto buttonTask = [](void* context) { UserButton* button = static_cast<UserButton*>(context); button->Loop(); };
 
 private:
     uint8_t last_state;

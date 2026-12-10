@@ -32,6 +32,8 @@ UserButton::UserButton() :
 }
 
 void UserButton::Loop() {
+    auto buttonTask = [](void* context) { UserButton* button = static_cast<UserButton*>(context); button->Loop(); };
+
     milliseconds = SysTickHandler::GetInstance().GetMilliseconds();
     current_state = LL_GPIO_IsInputPinSet(GPIOA, LL_GPIO_PIN_0);
 

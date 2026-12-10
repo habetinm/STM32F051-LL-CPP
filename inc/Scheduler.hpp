@@ -10,6 +10,7 @@ class Scheduler
 private:
     static constexpr uint8_t MAX_TASKS = 20;
 
+public:
     using TaskCallback = void (*)(void*);
 
     struct TaskStruct

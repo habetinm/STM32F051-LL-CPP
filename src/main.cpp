@@ -57,7 +57,7 @@ int main(void) {
 
     uart.WriteLine("Start");
 
-    auto buttonTask = [](void* context) { UserButton* button = static_cast<UserButton*>(context); button->Loop(); };
+    //auto buttonTask = [](void* context) { UserButton* button = static_cast<UserButton*>(context); button->Loop(); };
     auto timersTask = [](void* context) { Timers* timers = static_cast<Timers*>(context); timers->Loop(); };
     auto delaysTask = [](void* context) { DelayPool* delays = static_cast<DelayPool*>(context); delays->Loop(); };
     auto testTask1 = [](void* context) { Test* test = static_cast<Test*>(context); test->Loop(); };
@@ -70,7 +70,7 @@ int main(void) {
     auto testTask8 = [](void* context) { Test* test = static_cast<Test*>(context); test->Loop(); };
     auto testTask9 = [](void* context) { Test* test = static_cast<Test*>(context); test->Loop(); };
 
-    Scheduler::GetInstance().RegisterTask(&button, buttonTask, 254);
+    Scheduler::GetInstance().RegisterTask(&button, &button.buttonTask, 254);
     Scheduler::GetInstance().RegisterTask(&Timers::GetInstance(), timersTask, 0);
     Scheduler::GetInstance().RegisterTask(&DelayPool::GetInstance(), delaysTask, 0);
 
