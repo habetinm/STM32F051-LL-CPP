@@ -57,21 +57,6 @@ int main(void) {
 
     uart.WriteLine("Start");
 
-    Scheduler::GetInstance().RegisterTask(&button, button.buttonTask, 254);
-    Scheduler::GetInstance().RegisterTask(&Timers::GetInstance(), Timers::GetInstance().timersTask, 0);
-    Scheduler::GetInstance().RegisterTask(&DelayPool::GetInstance(), DelayPool::GetInstance().delaysTask, 0);
-
-    Scheduler::GetInstance().RegisterTask(&test1, test1.testTask, 0);
-    Scheduler::GetInstance().RegisterTask(&test2, test2.testTask, 0);
-    Scheduler::GetInstance().RegisterTask(&test3, test3.testTask, 0);
-    Scheduler::GetInstance().RegisterTask(&test4, test4.testTask, 0);
-    Scheduler::GetInstance().RegisterTask(&test5, test5.testTask, 0);
-    Scheduler::GetInstance().RegisterTask(&test6, test6.testTask, 0);
-    Scheduler::GetInstance().RegisterTask(&test7, test7.testTask, 0);
-    Scheduler::GetInstance().RegisterTask(&test8, test8.testTask, 0);
-    Scheduler::GetInstance().RegisterTask(&test9, test9.testTask, 0);
-
-
     Scheduler::GetInstance().Suspend(&button);
     Scheduler::GetInstance().SetPriority(&button, 1);
     Scheduler::GetInstance().Resume(&button);

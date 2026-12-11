@@ -30,6 +30,7 @@ UserButton::UserButton() :
     buttonTask = [](void* context) { UserButton* button = static_cast<UserButton*>(context); button->Loop(); };
     LL_AHB1_GRP1_EnableClock(LL_AHB1_GRP1_PERIPH_GPIOA);
     LL_GPIO_SetPinMode(GPIOA, LL_GPIO_PIN_0, LL_GPIO_MODE_INPUT);
+    Scheduler::GetInstance().RegisterTask(this, buttonTask, 254);
 }
 
 void UserButton::Loop() {

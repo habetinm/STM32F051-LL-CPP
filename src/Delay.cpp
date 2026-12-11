@@ -8,6 +8,7 @@ DelayPool* DelayPool::instance = nullptr;
 
 DelayPool::DelayPool() {
     delaysTask = [](void* context) { DelayPool* delays = static_cast<DelayPool*>(context); delays->Loop(); };
+    Scheduler::GetInstance().RegisterTask(this, delaysTask, 0);
     memset((void*)&delays[0], 0, sizeof(delays));
 }
 

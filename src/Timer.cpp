@@ -62,6 +62,7 @@ uint8_t Timer::Paused() {
 
 Timers::Timers(const SysTickHandler& systck) : systick(&systck) {
     timersTask = [](void* context) { Timers* timers = static_cast<Timers*>(context); timers->Loop(); };
+    Scheduler::GetInstance().RegisterTask(this, timersTask, 0);
     memset((void*)timer_array, 0, sizeof(timer_array));
     for (int i = 0; i < MAX_TIMERS; i++) {
         timer_array[i].timers = this;
