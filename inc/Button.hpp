@@ -10,11 +10,11 @@ class Button {
 public:
     Button();
     void SetCB(void* obj, button_cb cb);
-    virtual void Loop();
+    virtual void Loop() = 0;
     uint8_t IsPressed();
 
 public:
-    //Scheduler::TaskCallback buttonTask;
+    Scheduler::TaskCallback buttonTask;
 
 protected:
     void* context;
@@ -28,7 +28,7 @@ public:
     void Loop() override;
 
 public:
-    Scheduler::TaskCallback buttonTask;
+    //Scheduler::TaskCallback buttonTask;
  
 private:
     uint8_t last_state;

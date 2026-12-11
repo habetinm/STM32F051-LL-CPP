@@ -8,7 +8,8 @@ Button::Button() :
     context(0),
     callback(0),
     pressed(0) {
-    //buttonTask = [](void* context) { UserButton* button = static_cast<UserButton*>(context); button->Loop(); };
+    buttonTask = [](void* context) { Button* button = static_cast<Button*>(context); button->Loop(); };
+    Scheduler::GetInstance().RegisterTask(this, buttonTask, 254);
 }
 
 void Button::SetCB(void* obj, button_cb cb) {
@@ -27,10 +28,10 @@ UserButton::UserButton() :
     state(0),
     last_change_time(0),
     milliseconds(0) {
-    buttonTask = [](void* context) { UserButton* button = static_cast<UserButton*>(context); button->Loop(); };
+    //buttonTask = [](void* context) { UserButton* button = static_cast<UserButton*>(context); button->Loop(); };
     LL_AHB1_GRP1_EnableClock(LL_AHB1_GRP1_PERIPH_GPIOA);
     LL_GPIO_SetPinMode(GPIOA, LL_GPIO_PIN_0, LL_GPIO_MODE_INPUT);
-    Scheduler::GetInstance().RegisterTask(this, buttonTask, 254);
+    //Scheduler::GetInstance().RegisterTask(this, buttonTask, 254);
 }
 
 void UserButton::Loop() {
