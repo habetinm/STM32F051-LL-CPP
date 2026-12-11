@@ -7,6 +7,7 @@
 DelayPool* DelayPool::instance = nullptr;
 
 DelayPool::DelayPool() {
+    delaysTask = [](void* context) { DelayPool* delays = static_cast<DelayPool*>(context); delays->Loop(); };
     memset((void*)&delays[0], 0, sizeof(delays));
 }
 

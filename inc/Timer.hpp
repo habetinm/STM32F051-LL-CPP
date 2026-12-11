@@ -2,6 +2,7 @@
 #define TIMER_HPP_INCLUDED
 
 #include "SysTickHandler.hpp"
+#include "Scheduler.hpp"
 
 #define TIMER_0     0
 #define TIMER_1     1
@@ -62,6 +63,7 @@ private:
 
 public:
     const SysTickHandler* systick;
+    Scheduler::TaskCallback timersTask;
 
 private:
     static Timers* instance;

@@ -13,6 +13,9 @@ public:
     virtual void Loop();
     uint8_t IsPressed();
 
+public:
+    //Scheduler::TaskCallback buttonTask;
+
 protected:
     void* context;
     button_cb callback;
@@ -23,9 +26,10 @@ class UserButton : public Button {
 public:
     UserButton();
     void Loop() override;
-    Scheduler::TaskCallback buttonTask;
-    //auto buttonTask = [](void* context) { UserButton* button = static_cast<UserButton*>(context); button->Loop(); };
 
+public:
+    Scheduler::TaskCallback buttonTask;
+ 
 private:
     uint8_t last_state;
     uint8_t button_state;

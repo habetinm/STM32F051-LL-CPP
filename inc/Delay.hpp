@@ -2,6 +2,7 @@
 #define DELAY_HPP_INCLUDED
 
 #include "stm32f0xx.h"
+#include "Scheduler.hpp"
 
 
 class Delay {
@@ -33,6 +34,9 @@ private:
     DelayPool();
     DelayPool(const DelayPool&) = delete;
     DelayPool& operator=(const DelayPool&) = delete;
+
+public:
+    Scheduler::TaskCallback delaysTask;
 
 private:
     static DelayPool* instance;

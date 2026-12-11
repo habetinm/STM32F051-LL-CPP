@@ -57,32 +57,19 @@ int main(void) {
 
     uart.WriteLine("Start");
 
-    //auto buttonTask = [](void* context) { UserButton* button = static_cast<UserButton*>(context); button->Loop(); };
-    auto timersTask = [](void* context) { Timers* timers = static_cast<Timers*>(context); timers->Loop(); };
-    auto delaysTask = [](void* context) { DelayPool* delays = static_cast<DelayPool*>(context); delays->Loop(); };
-    auto testTask1 = [](void* context) { Test* test = static_cast<Test*>(context); test->Loop(); };
-    auto testTask2 = [](void* context) { Test* test = static_cast<Test*>(context); test->Loop(); };
-    auto testTask3 = [](void* context) { Test* test = static_cast<Test*>(context); test->Loop(); };
-    auto testTask4 = [](void* context) { Test* test = static_cast<Test*>(context); test->Loop(); };
-    auto testTask5 = [](void* context) { Test* test = static_cast<Test*>(context); test->Loop(); };
-    auto testTask6 = [](void* context) { Test* test = static_cast<Test*>(context); test->Loop(); };
-    auto testTask7 = [](void* context) { Test* test = static_cast<Test*>(context); test->Loop(); };
-    auto testTask8 = [](void* context) { Test* test = static_cast<Test*>(context); test->Loop(); };
-    auto testTask9 = [](void* context) { Test* test = static_cast<Test*>(context); test->Loop(); };
+    Scheduler::GetInstance().RegisterTask(&button, button.buttonTask, 254);
+    Scheduler::GetInstance().RegisterTask(&Timers::GetInstance(), Timers::GetInstance().timersTask, 0);
+    Scheduler::GetInstance().RegisterTask(&DelayPool::GetInstance(), DelayPool::GetInstance().delaysTask, 0);
 
-    Scheduler::GetInstance().RegisterTask(&button, &button.buttonTask, 254);
-    Scheduler::GetInstance().RegisterTask(&Timers::GetInstance(), timersTask, 0);
-    Scheduler::GetInstance().RegisterTask(&DelayPool::GetInstance(), delaysTask, 0);
-
-    Scheduler::GetInstance().RegisterTask(&test1, testTask1, 0);
-    Scheduler::GetInstance().RegisterTask(&test2, testTask2, 0);
-    Scheduler::GetInstance().RegisterTask(&test3, testTask3, 0);
-    Scheduler::GetInstance().RegisterTask(&test4, testTask4, 0);
-    Scheduler::GetInstance().RegisterTask(&test5, testTask5, 0);
-    Scheduler::GetInstance().RegisterTask(&test6, testTask6, 0);
-    Scheduler::GetInstance().RegisterTask(&test7, testTask7, 0);
-    Scheduler::GetInstance().RegisterTask(&test8, testTask8, 0);
-    Scheduler::GetInstance().RegisterTask(&test9, testTask9, 0);
+    Scheduler::GetInstance().RegisterTask(&test1, test1.testTask, 0);
+    Scheduler::GetInstance().RegisterTask(&test2, test2.testTask, 0);
+    Scheduler::GetInstance().RegisterTask(&test3, test3.testTask, 0);
+    Scheduler::GetInstance().RegisterTask(&test4, test4.testTask, 0);
+    Scheduler::GetInstance().RegisterTask(&test5, test5.testTask, 0);
+    Scheduler::GetInstance().RegisterTask(&test6, test6.testTask, 0);
+    Scheduler::GetInstance().RegisterTask(&test7, test7.testTask, 0);
+    Scheduler::GetInstance().RegisterTask(&test8, test8.testTask, 0);
+    Scheduler::GetInstance().RegisterTask(&test9, test9.testTask, 0);
 
 
     Scheduler::GetInstance().Suspend(&button);
