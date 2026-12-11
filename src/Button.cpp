@@ -8,6 +8,7 @@ Button::Button() :
     context(0),
     callback(0),
     pressed(0) {
+    Scheduler::TaskCallback buttonTask;
     buttonTask = [](void* context) { Button* button = static_cast<Button*>(context); button->Loop(); };
     Scheduler::GetInstance().RegisterTask(this, buttonTask, 254);
 }

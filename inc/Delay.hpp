@@ -36,7 +36,7 @@ private:
     DelayPool& operator=(const DelayPool&) = delete;
 
 public:
-    Scheduler::TaskCallback delaysTask;
+    //Scheduler::TaskCallback delaysTask;
 
 private:
     static DelayPool* instance;

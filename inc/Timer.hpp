@@ -63,7 +63,7 @@ private:
 
 public:
     const SysTickHandler* systick;
-    Scheduler::TaskCallback timersTask;
+    //Scheduler::TaskCallback timersTask;
 
 private:
     static Timers* instance;

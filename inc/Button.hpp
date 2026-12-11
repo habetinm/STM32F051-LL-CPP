@@ -14,7 +14,7 @@ public:
     uint8_t IsPressed();
 
 public:
-    Scheduler::TaskCallback buttonTask;
+    //Scheduler::TaskCallback buttonTask;
 
 protected:
     void* context;
