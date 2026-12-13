@@ -4,9 +4,20 @@
 #include "stm32f0xx_ll_gpio.h"
 #include "stm32f0xx_ll_usart.h"
 #include "system_stm32f0xx.h"
+#include "Scheduler.hpp"
+
+
+void Uart::Callback(void* context) {
+    Uart* uart = static_cast<Uart*>(context);
+    uart->WriteLine("12345");
+}
 
 
 UART_1::UART_1(uint32_t baudrate) {
+    Scheduler::TaskCallback uartTask;
+    uartTask = [](void* context) { Uart* uart = static_cast<Uart*>(context); uart->Loop(); };
+    Scheduler::GetInstance().RegisterTask(this, uartTask, 10);
+
     // Clock GPIOA
     LL_AHB1_GRP1_EnableClock(LL_AHB1_GRP1_PERIPH_GPIOA);
 
@@ -15,8 +26,10 @@ UART_1::UART_1(uint32_t baudrate) {
 
     // PA9 - USART1_TX
     LL_GPIO_SetPinMode(GPIOA, LL_GPIO_PIN_9, LL_GPIO_MODE_ALTERNATE);
-    //LL_GPIO_SetPinAlternateFunction(GPIOA, LL_GPIO_PIN_9, LL_GPIO_AF_1);
     LL_GPIO_SetAFPin_8_15(GPIOA, LL_GPIO_PIN_9, LL_GPIO_AF_1);
+
+    LL_GPIO_SetPinMode(GPIOA, LL_GPIO_PIN_10, LL_GPIO_MODE_ALTERNATE);
+    LL_GPIO_SetAFPin_8_15(GPIOA, LL_GPIO_PIN_10, LL_GPIO_AF_1);
 
     // USART1 configuration
     LL_USART_SetBaudRate(
@@ -33,6 +46,8 @@ UART_1::UART_1(uint32_t baudrate) {
     LL_USART_SetHWFlowCtrl(USART1, LL_USART_HWCONTROL_NONE);
 
     LL_USART_Enable(USART1);
+
+    volatile uint32_t coreClock = SystemCoreClock;
 }
 
 void UART_1::WriteLine(const char* text) {

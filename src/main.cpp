@@ -15,13 +15,13 @@ int main(void) {
     Timer* timer4 = 0;
     Timer* timer5 = 0;
     Timer* timer6 = 0;
+    Timer* timer7 = 0;
     Led3 led3;
     Led4 led4;
     UserButton button;
     UART_1 uart(115200);
     Test test1(0), test2(1), test3(2), test4(3), test5(4), test6(5), test7(6), test8(7), test9(8), test10(9);
 
-    Scheduler::GetInstance();
     Delay* delay = DelayPool::GetInstance().Get();
     Delay* delay2 = DelayPool::GetInstance().Get();
 
@@ -54,6 +54,11 @@ int main(void) {
     timer6->Init();
     timer6->Set(2400, &led3, Led3::Callback);
     timer6->Start();
+
+    timer7 = Timers::GetInstance().Get();
+    timer7->Init();
+    timer7->Set(100, &uart, Uart::Callback);
+    timer7->Start();
 
     uart.WriteLine("Start");
 

@@ -5,9 +5,11 @@
 class Uart {
 public:
     Uart() {};
+    static void Callback(void* context);
     virtual void WriteLine(const char* text) = 0;
     virtual void WriteChar(char c) = 0;
     virtual void Write(const char* text) = 0;
+    virtual void Loop() = 0;
 };
 
 class UART_1 : public Uart {
@@ -16,6 +18,7 @@ public:
     void WriteLine(const char* text) override;
     void WriteChar(char c) override;
     void Write(const char* text) override;
+    void Loop() override {};
 };
 
 #endif // UART_HPP_INCLUDED
