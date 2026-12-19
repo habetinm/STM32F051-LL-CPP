@@ -13,10 +13,10 @@ Scheduler& Scheduler::GetInstance()
 void Scheduler::Schedule() {
     for (uint8_t i = 0; i < MAX_TASKS; i++) {
         if (task_array[i].used) {
-            if (task_array[i].object) {
-                if (!task_array[i].suspended) {
-                    if (task_array[i].callback) {
-                        if (!task_array[i].pri_cnt--) {
+            if (!task_array[i].pri_cnt--) {
+                if (task_array[i].object) {
+                    if (!task_array[i].suspended) {
+                        if (task_array[i].callback) {
                             task_array[i].callback(task_array[i].object);
                             task_array[i].pri_cnt = task_array[i].priority;
                         }
