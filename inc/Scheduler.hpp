@@ -21,6 +21,7 @@ public:
         uint8_t pri_cnt;
         bool used;
         bool suspended;
+        uint32_t cnt;
     };
 
 public:

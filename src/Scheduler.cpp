@@ -17,8 +17,10 @@ void Scheduler::Schedule() {
                 if (task_array[i].object) {
                     if (!task_array[i].suspended) {
                         if (task_array[i].callback) {
+                            task_array[i].cnt++;
                             task_array[i].callback(task_array[i].object);
                             task_array[i].pri_cnt = task_array[i].priority;
+                            //task_array[i].cnt++;
                         }
                     }
                 }

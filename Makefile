@@ -48,7 +48,7 @@ DEFINES = -DSTM32F051x8
 
 CFLAGS = $(CPU) \
          -std=c11 \
-         -Os -g3 \
+         -O0 -g3 \
          -Wall -Wextra \
          -ffunction-sections \
          -fdata-sections \
@@ -56,7 +56,7 @@ CFLAGS = $(CPU) \
 
 CXXFLAGS = $(CPU) \
            -std=c++17 \
-           -Os -g3 \
+           -O0 -g3 \
            -Wall -Wextra \
            -ffunction-sections \
            -fdata-sections \

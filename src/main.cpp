@@ -63,7 +63,7 @@ int main(void) {
     uart.WriteLine("Start");
 
     Scheduler::GetInstance().Suspend(&button);
-    Scheduler::GetInstance().SetPriority(&button, 1);
+    Scheduler::GetInstance().SetPriority(&button, 5);
     Scheduler::GetInstance().Resume(&button);
 
     while (1) {
